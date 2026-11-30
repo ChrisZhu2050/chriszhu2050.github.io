@@ -82,7 +82,11 @@ Different capability needs different training dataset
 - DoRA (Weight-Decomposed LoRA)  
 
 ***  
->Assesment    
+
+>Assesment  
+
+BLiMP + CoLA + FLORES+ MMLU-Pro + GSM8K/MATH + HumanEval++ IFEval + MT-Bench + AlpacaEval2-LC+ XSTest + TruthfulQA ++ RULER+ 300 self-prepaired canary  
+
 ***  
 >Deployment  
 - vLLM  
