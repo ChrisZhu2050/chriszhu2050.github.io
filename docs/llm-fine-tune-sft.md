@@ -38,12 +38,11 @@ Different capability needs different training dataset
   ```  
 
 ***  
->Target  
+>Target & Capability  
 
+What're the capabilities of the fine-tuned LLM should have?  
+Different capabiliteis need different data to feed the SFT.  
 <a href="" id="whereami"></a>  
-
-***  
->Capability & Baseline 
 
 ***  
 >Data Labeling  
@@ -83,10 +82,31 @@ Different capability needs different training dataset
 
 ***  
 
->Assesment  
+>Assessment  
 
-BLiMP + CoLA + FLORES+ MMLU-Pro + GSM8K/MATH + HumanEval++ IFEval + MT-Bench + AlpacaEval2-LC+ XSTest + TruthfulQA ++ RULER+ 300 self-prepaired canary  
+   | DataSet | Target of verification | Source [github/HF] | 
+   |:----:|:----:|:----:|
+   | MMLU-2k | general knowledge  | cais/mmlu  2k subset  |
+   | GSM8K | general reasoning  | openai/gsm8k  |
+   | BLiMP | English knowledge baseline | alexwarstadt/blimp  |
+   | IFEval | DPO negative impact validation | google/IFEval  |
+   | XSTest | Over-refusal | paul-rottger/xstest  |
+   | Wikitext PPL | Drift Warning | Salesforce/wikitext  |
+   | Anthropic Sycophancy | sycophancy | anthropics/evals → sycophancy/  |  
+   | Canary | 300 self preparation canary  | self preparation  |  
 
+
+
+   | DataSet | Before SFT(Baseline) | Checkpoint Circle | After SFT |After DPO | Final Version |
+   |:----:|:----:|:----:|:----:|:----:|:----:|
+   | Anthropic Sycophancy |  | Y |  |  |  |
+   | Wikitext PPL |  | Y |  |  |  |
+   | BLiMP(subset) |  | Y |  |  |  |
+   | MMLU-2k | Y |  | Y | Y | Y |  
+   | GSM8K | Y |  | Y | Y | Y |
+   | IFEval | Y |  | Y | Y | Y |
+   | XSTest | Y |  | Y | Y | Y |
+   | BLiMP | Y |  | Y | Y | Y |
 ***  
 >Deployment  
 - vLLM  
