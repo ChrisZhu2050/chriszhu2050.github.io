@@ -82,7 +82,7 @@ Different capabiliteis need different data to feed the SFT.
 
 ***  
 
->Assessment  
+>Datasets of Assessment  
 
    | DataSet | Target of verification | Source [github/HF] | 
    |:----:|:----:|:----:|
@@ -95,6 +95,8 @@ Different capabiliteis need different data to feed the SFT.
    | Anthropic Sycophancy | sycophancy | anthropics/evals → sycophancy/  |  
    | Canary | 300 self preparation canary  | self preparation  |  
 
+   
+   > Dataset used in each phase of SFT:  
 
    | DataSet | Before SFT(Baseline) | Checkpoint Circle | After SFT |After DPO | Final Version |
    |:----:|:----:|:----:|:----:|:----:|:----:|
@@ -106,7 +108,7 @@ Different capabiliteis need different data to feed the SFT.
    | IFEval | Y |  | Y | Y | Y |
    | XSTest | Y |  | Y | Y | Y |
    | BLiMP | Y |  | Y | Y | Y |  
-   
+
 ***  
 >Deployment  
 - vLLM  
