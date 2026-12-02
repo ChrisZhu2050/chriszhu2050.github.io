@@ -96,7 +96,6 @@ Different capabiliteis need different data to feed the SFT.
    | Canary | 300 self preparation canary  | self preparation  |  
 
 
-
    | DataSet | Before SFT(Baseline) | Checkpoint Circle | After SFT |After DPO | Final Version |
    |:----:|:----:|:----:|:----:|:----:|:----:|
    | Anthropic Sycophancy |  | Y |  |  |  |
@@ -106,7 +105,8 @@ Different capabiliteis need different data to feed the SFT.
    | GSM8K | Y |  | Y | Y | Y |
    | IFEval | Y |  | Y | Y | Y |
    | XSTest | Y |  | Y | Y | Y |
-   | BLiMP | Y |  | Y | Y | Y |
+   | BLiMP | Y |  | Y | Y | Y |  
+   
 ***  
 >Deployment  
 - vLLM  
