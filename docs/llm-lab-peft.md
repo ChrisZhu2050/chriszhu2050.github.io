@@ -2,7 +2,7 @@
 layout: page
 title: "PEFT Practice"
 ---  
-
+> Reference: [TACTutor](https://huggingface.co/Taxonomy-Aligned-Conversational-Tutor/TACTutor)
 - Training Data  
     - Capability A 
     - Capability B 
@@ -11,9 +11,7 @@ title: "PEFT Practice"
     - Instruct version is recommended
 - SFT - LoRA   
 - Integrate adapter to LLM  
-- DPO - LoRA
-    > Since it's instruct version, means already done a round SFT and DPO
-    - Low rate  
-    - 1 epoch  
+- GRPO - LoRA
+ 
 
 - RAG - (??)
