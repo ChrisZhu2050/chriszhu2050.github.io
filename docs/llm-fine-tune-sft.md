@@ -11,23 +11,32 @@ Different capability needs different training dataset
          a("Target")
          b("Capability 1")
          c("Capability n")
+         g("Evaluation dataset (Base Options)")
+         h{"need SFT?"}
+         i{"Harness"}
+         j{"PEFT"}
          b1("Baseline 1")
-         b2("Training Data 1")
+         b2("Train via Data 1")
          b21("Data Labeling 1")
          c1("Baseline n")
-         c2("Training Data n")
+         c2("Train via Data n")
          c21("Data Labeling n")  
-         d("PEFT")  
-         f("Assesment")  
+         d("Assesment")  
+         f("GPRO")  
          e("Deployment")
 
          a --> b
-         b --> b1
-         b --> b21
+         b --> g
+         g --> h
+         h --YES--> j
+         h --NO--> i
+         j --> b1
+         j --> b21
          b21 --> b2
          a --> c
-         c --> c1
-         c --> c21
+         c --> g
+         j --> c1
+         j --> c21
          c21 --> c2
          b2 --> d
          c2 --> d  
@@ -45,7 +54,10 @@ Different capabiliteis need different data to feed the SFT.
 <a href="" id="whereami"></a>  
 
 ***  
->Data Labeling  
+>Base evaluation 
+
+***  
+>Data Labeling & Baseline  
 
 ***
 >PEFT (Parameter-Efficient Fine-Tuning)  

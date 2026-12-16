@@ -3,32 +3,25 @@ layout: page
 title: "PEFT Practice"
 ---  
 
-> Repo:[GrowingPEFT](https://github.com/ChrisZhu2050/growingPEFT)  
+> Repo: [GrowingPEFT](https://github.com/ChrisZhu2050/growingPEFT)  
 Reference: [TACTutor](https://huggingface.co/Taxonomy-Aligned-Conversational-Tutor/TACTutor)
 
 ***   
-> Basement LLMs   
+> Base & Judge LLMs   
 
- Option 1: TACTutor (Local)  
- Option 2: Qwen 3.5 4B-Instruction (Local)  
- Option 3: DeepSeek v4.1 flash(Online)  
+ Base 1: TACTutor (Local)  
+ Base 2: Qwen 3.5 4B-Instruct (Local)  
+ Judge: DeepSeek v4.1 flash (Online)
 
 ***  
+> Evaluation dataset   
 
-> Comparation dataset  
+***  
+> Prompt & Result Judgement  
 
-Dimention:  
-- Content Accuracy    
-- pedagogical move appropriateness  
-- tutor tone & rapport  
-- learner-agency / leakage control  
-- conciseness / cognitive load
-- Mixed language conversation  
+***  
+> Train Data of PEFT   
 
-Prompt format:  
-- TACTutor  
-- QWen 3.5-4B Instruct  
-- Deepseek  
 
 ***  
 
