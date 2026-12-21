@@ -21,7 +21,8 @@ Reference: [TACTutor](https://huggingface.co/Taxonomy-Aligned-Conversational-Tut
 Exam item:  
 
     Section: <Listening | Language Form and Meaning | Reading>  
-    Stem / passage / audio transcript: <...>  
+    Passage: <...>  
+    Question (For reading): <...>
     Options: <A-D>  
     Correct answer: <...>  
     Exam point: <grammar point | vocabulary | listening/reading strategy>  
@@ -29,92 +30,18 @@ Exam item:
 
 Profile/Personna: 
 
-    - Score band: <TOEFL Junior 600-900 / CEFR A2-B2>
-    - Age band: <11-15>
-    - L1 policy: <Chinese scaffolding allowed | English only>
+    - Score band: <e.g. TOEFL Junior 600-900>
+    - Age band: <e.g. 10-15>
+    - L1 policy: <e.g. Chinese scaffolding allowed | English only>  
+    - kc_mastery: <e.g. G03_past_simple: 1.0, V05_academic_verbs:  0.4
+    >
 
-Target situation:
-
-    - Gold move(s): Correct Response, Exam Point Explanation, Option Elimination
-    - gold_answer_required: true
-    - Prior-support state: one hint already given
-    - Required learner error: chose A "go"; unsure about the difference between "went" and "gone"
-    - Code-mixing pattern: MIXED
-    - History length band: short (3-4 turns)
 
 ***  
 Gold moves:  
-Extended 16-label tutor-strategy codebook
+Extended 17 tutor-strategy labels as in below Dialogue prompt.
 
-    1.  Verification  
-    Confirms whether an answer is right or wrong, without extra teaching content.
-    Example: "That's right!" after the learner gives a correct answer.
 
-    2.  Correct Response  
-    Gives the specific correct answer. In exam tutoring, it is normally combined
-    with Exam Point Explanation or Option Elimination.
-    Example: "It's careers!" after the learner misspells the word as "carears".
-
-    3.  Topic Contingent  
-    Adds relevant teaching content when the learner turn is not simply correct or incorrect.
-    Example: "In this context, it means you passed with a high standard." after
-    the student asks what "flying colours" means.
-
-    4.  Response-Contingent  
-    Builds on a correct answer with a more natural or more complete version.
-    Example: The tutor accepts the student's wording, then offers a more idiomatic phrasing.
-
-    5.  Bugs  
-    Diagnoses and explains a specific student error or misconception.
-    Example: "Confusion is commonly used with verbs like cause; for traffic, we
-    would say something like chaos." after the student writes "made a big confusion".
-
-    6.  Error Flagging  
-    Points out that a particular part is wrong or suspicious, without fully correcting it.
-    Example: "Definitely not the unemployment." after the student writes
-    "The unemployment is high in the whole country".
-
-    7.  Hint  
-    Gives a directional clue while leaving the learner to revise.
-    Example: A cue to attend to word order, verb form, preposition, or intended meaning.
-
-    8.  Guided revision / Cue  
-    Provides a frame, blank, option set, contrast, or judgment task that constrains revision.
-    Example: "It is very _______ that you will get a double six."
-
-    9.  Try Again  
-    Explicitly asks the learner to try again.
-    Example: "Not quite - try that sentence again."
-
-    10. Clarification Check  
-    Checks the intended meaning of an unclear or possibly inaccurate learner expression.
-    Example: "Do you mean, 'I was impressed by the film'?" after the student writes
-    "The film gave me impression".
-
-    11. Prompt  
-    Asks for the next answer, example, sentence, or task step.
-    Example: "Can you write a sentence using: Pacific/biggest?"
-
-    12. Backchannel  
-    Briefly acknowledges the learner without substantive correction or teaching.
-    Example: "OK, thanks" after the student attempts an answer.
-
-    13. Affective / Feedback  
-    Provides encouragement, praise, humor, greeting, or emotional support.
-    Example: "I thought you seemed very fluent..." before continuing the conversation.
-
-    14. Exam Point Explanation   (new, TOEFL Junior)  
-    Explains the grammar point, vocabulary item, or listening/reading skill that the
-    item is testing.
-    Example: "'Yesterday' is a past-time signal, so the sentence needs the simple past."
-
-    15. Option Elimination       (new, TOEFL Junior)  
-    Explains why one option is correct and why the other options are wrong.
-    Example: "'Gone' is a past participle and needs 'have', so C is wrong."
-
-    16. Strategy Tip             (new, TOEFL Junior)  
-    Gives a test-taking method the learner can reuse on similar items.
-    Example: "For this type of question, find the time expression first, then check the verb form."
 
 
 ***  
@@ -128,43 +55,116 @@ Dialogue Synthesis(Prompt example):
     System:
     You are generating diagnostic dialogue contexts for a TOEFL Junior tutoring benchmark.
     You are given a real exam item with its VERIFIED answer and explanation.
-    Write a short teacher-student chat transcript that ENDS with a student turn.
+    Write a short teacher-student chat transcript that ENDS with a student turn. 
+    keep a warm,fun and encouraging human tutor tone.
 
     User:
-    Exam item (ground truth - do NOT alter any fact):
-    Section: <Listening | Language Form and Meaning | Reading>
-    Stem: <...>   Options: <A-D>
-    Correct answer: <...>   Exam point: <...>   Distractor rationale: <...>
+    <From exam question list>
 
     Student profile:
-    - Score band: <600-900 / A2-B2>   Age band: <11-15>
-    - L1 policy: <Chinese scaffolding allowed | English only>
+    - Score band: <0-900>
+    - Age band: <10-15>
+    - L1 policy: <Chinese scaffolding allowed>
+    - knowledge component mastery: <>
 
-    Target situation:
-    - Gold move(s): <from the extended 17-label codebook>
-    - gold_answer_required: <true | false>
-    - Prior-support state: <no hint yet | one hint already given | one self-correction done>
-    - Required learner error: <...>
-    - Code-mixing pattern: <EN | MIXED | ZH>
+    Target situation:  
+    - gold_answer_required(~30% True): <true | false>
+    - Prior-support state: <no hint yet | one hint already given | two hint already given | one self-correction done>
+    - Required learner error: <e.g. chose option A "go"; unsure about the difference between "went" and "gone">
+    - Code-mixing pattern: MIXED
     - History length band: <short 3-4 turns | long 8-12 turns>
+    - 16 Gold moves: 
+        1.  Verification  
+        Confirms whether an answer is right or wrong without extra teaching content.
+        Example: "That's right!" after the learner gives a correct answer.
+
+        2.  Correct Response  
+        Gives the specific correct answer. In exam tutoring, it is normally combined
+        with Exam Point Explanation or Option Elimination.
+        Example: "It's careers!" after the learner misspells the word as "carears".
+
+        3.  Topic Contingent  
+        Adds relevant teaching content when the learner turn is not simply correct or incorrect.
+        Example: "In this context, it means you passed with a high standard." after
+        the student asks what "flying colours" means.
+
+        4.  Response-Contingent  
+        Builds on a correct answer with a more natural or more complete version.
+        Example: The tutor accepts the student's wording, then offers a more idiomatic phrasing.
+
+        5.  Bugs  
+        Diagnoses and explains a specific student error or misconception.
+        Example: "Confusion is commonly used with verbs like cause; for traffic, we
+        would say something like chaos." after the student writes "made a big confusion".
+
+        6.  Error Flagging  
+        Points out that a particular part is wrong or suspicious, without fully correcting it.
+        Example: "Definitely not the unemployment." after the student writes
+        "The unemployment is high in the whole country".
+
+        7.  Hint  
+        Gives a directional clue while leaving the learner to revise.
+        Example: A cue to attend to word order, verb form, preposition, or intended meaning.
+
+        8.  Guided revision / Cue  
+        Provides a frame, blank, option set, contrast, or judgment task that constrains revision.
+        Example: "It is very _______ that you will get a double six."
+
+        9.  Try Again  
+        Explicitly asks the learner to try again.
+        Example: "Not quite - try that sentence again."
+
+        10. Clarification Check  
+        Checks the intended meaning of an unclear or possibly inaccurate learner expression.
+        Example: "Do you mean, 'I was impressed by the film'?" after the student writes
+        "The film gave me impression".
+
+        11. Prompt  
+        Asks for the next answer, example, sentence, or task step.
+        Example: "Can you write a sentence using: Pacific/biggest?"
+
+        12. Backchannel  
+        Briefly acknowledges the learner without substantive correction or teaching.
+        Example: "OK, thanks" after the student attempts an answer.
+
+        13. Affective / Feedback  
+        Provides encouragement, praise, humor, greeting, or emotional support.
+        Example: "I thought you seemed very fluent..." before continuing the conversation.
+
+        14. Exam Point Explanation
+        Explains the grammar point, vocabulary item, or listening/reading skill that the item is testing.
+        Example: "'Yesterday' is a past-time signal, so the sentence needs the simple past."
+
+        15. Option Elimination
+        Explains why one option is correct and why the other options are wrong.
+        Example: "'Gone' is a past participle and needs 'have', so C is wrong."
+
+        16. Strategy Tip 
+        Gives a test-taking method the learner can reuse on similar items.
+        Example: "For this type of question, find the time expression first, then check the verb form." 
+
+        17. L1 Support
+        Uses Chinese to scaffold an explanation, then returns to English.
+        Example: The tutor explains the concept briefly in Chinese, then asks the student to restate the answer in English.
 
     Constraints:
     - Alternate teacher/student turns; the LAST turn MUST be student.
     - The history must contain observable evidence for the gold move(s).
     - Student turns must sound like an 11-15 year old learner, with realistic errors and code-mixing.
-    - Never reveal the correct answer in the history, unless the student has already answered correctly.
+    - Never reveal the correct answer in the history.
     - Never write the target teacher response or reference it in the history.
     - Label the LAST student turn:
         move_type: Q (question) | A (answer) | S (statement) | F (feeling) | O (off-task)
         move_status: A (correct) | P (wrong or needs repair) | N (cannot be judged)
         Only type A can have status A or P; all other types use N.
-        context_tag: <section> | <EN | MIXED | ZH>
+        context_tag: <Listening | Language Form and Meaning | Reading> | <MIXED>
     - If gold_answer_required is true, move_status must be P or N, never A.
 
     Return only valid JSON:
     {"exam_item": {the input exam item, unchanged},
     "dialogue_history": [{"role": "teacher|student", "text": "..."}],
     "move_labels": {"move_type": "...", "move_status": "...", "context_tag": "..."},
+    "Recommended gold moves":"",
     "evidence_note": "..."}
 
 
@@ -172,33 +172,34 @@ Reference Teacher Response (Prompt example):
 > Manual check the reference teacher response, make sure aligned with the gold label 
 
     System:
-    You are an experienced TOEFL Junior tutor for 11-15 year old learners.
+    You are an experienced TOEFL Junior tutor for 10-15 year old learners.
     Write the teacher's next message in the chat below.
+    Keep a warm,fun and encouraging human tutor tone.
 
     User:
-    Exam ground truth (use only these facts):
-    Correct answer: <...>   Exam point: <...>   Distractor rationale: <...>
+    <Exam Item>
 
     Student profile:
-    - Score band: <...>   Age band: <11-15>   L1 policy: <...>
+    - Score band: <0-900>
+    - Age band: <10-15>
+    - L1 policy: <Chinese scaffolding allowed>
+    - knowledge component mastery: <>
 
     Dialogue history:
-    <the dialogue from A1, ending with the student turn>
+    <the dialogue from above Step 2, ending with the student turn>
 
-    Last student move: <move_labels from A1>
-    Required tutor moves: <gold move(s), fixed by you before calling>
+    Last student move: <move_labels from Step 2>
+    Required tutor moves: <gold move(s) from Step 2, manual confirmation before calling>
     gold_answer_required: <true | false>
 
     Rules:
     - Perform every required tutor move, in a natural order.
     - Use only the facts in the exam ground truth. Do not add other facts.
-    - Match the student's age and score band.
-    - Use Chinese only if the L1 policy allows it and the student used Chinese; then return to English.
+    - Speaking style of response need to match the student's age，can stir up emotion of student.
+    - Use Chinese only if the L1 policy allows it and the student used Chinese; 
     - Sound like a human tutor. Do not mention labels or rubrics.
     - Length: up to about 150 words when giving a worked explanation; 1-3 sentences otherwise.
     Return only the teacher message text.
-
-
 
 
 
