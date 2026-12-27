@@ -229,43 +229,95 @@ Example:
     {
     "sample_id": "LF012_S03",
     "exam_id": "LF012",
+    "session_id": "S007",
+    "segment_index": 3,
+    "segment_type": "item",
+    "item_position": "first",
+    "scenario": "LF012_LFM",
     "split": "train",
 
     "exam_item": {
-    "section": "Language Form and Meaning",
-    "question_type": "grammar",
-    "passage": "",
-    "question": "She ___ in Beijing since 2020.",
-    "options": ["lives", "has lived", "lived", "is living"],
-    "correct_answer": "B",
-    "exam_point": "present perfect with 'since'",
-    "correct_rationale": "'since 2020' links a past starting point to now, so the present perfect is needed.",
-    "distractor_rationale": "A is present simple and does not fit 'since 2020'; C is simple past, which ended; D is present continuous and cannot be used with 'live' here."
+        "section": "Language Form and Meaning",
+        "question_type": "grammar",
+        "passage": "",
+        "question": "She ___ in Beijing since 2020.",
+        "options": ["lives", "has lived", "lived", "is living"],
+        "correct_answer": "B",
+        "correct_answer_text": "has lived",
+        "exam_point": "present perfect with 'since'",
+        "correct_rationale": "'since 2020' links a past starting point to now, so the present perfect is needed.",
+        "distractor_rationale": "A is present simple and does not fit 'since 2020'; C is simple past, which ended; D is present continuous and cannot be used with 'live' here."
     },
 
     "student_profile": {
-    "score_band": "650-700 / A2-B1",
-    "age_band": 11,
-    "l1_policy": "Chinese scaffolding allowed",
-    "knowledge_component_mastery": {"G07_present_perfect": 0.3, "G03_past_simple": 1.0}
+        "l1_policy": "Chinese scaffolding allowed",
+        "learner_name": "Leo",
+        "knowledge_component_mastery": {
+        "simple present": 0.0, "simple past": 1.0, "present continuous": 0.0,
+        "past continuous": 0.0, "present perfect": 0.3, "past perfect": 0.0,
+        "future forms": 0.0, "tense consistency": 0.0, "passive voice": 0.0,
+        "subject-verb agreement": 0.0, "modal verbs": 0.0,
+        "infinitives and gerunds": 0.0, "participles": 0.0, "non-finite verbs": 0.0,
+        "sentence completeness": 0.0, "parallel structure": 0.0,
+        "coordination and subordination": 0.0, "relative clauses": 0.0,
+        "noun clauses": 0.0, "adverbial clauses": 0.0, "conditional sentences": 0.0,
+        "inversion": 0.0, "subjunctive mood": 0.0,
+        "comparatives and superlatives": 0.0, "pronouns and reference": 0.0,
+        "determiners and quantifiers": 0.0, "articles": 0.0, "prepositions": 0.0,
+        "conjunctions and transition words": 0.0, "adjectives vs adverbs": 0.0,
+        "word forms and derivation": 0.0, "academic verbs": 0.0,
+        "academic nouns": 0.0, "academic adjectives": 0.0,
+        "word choice and connotation": 0.0, "collocations": 0.0,
+        "phrasal verbs": 0.0, "context-based vocabulary": 0.0,
+        "synonyms and antonyms": 0.0,
+        "listening items": 0.0, "language form and meaning items": 0.0, "reading items": 0.0
+        },
+        "warm_up_component": "present perfect"
+    },
+
+    "sampling_params": {
+        "target_moves": ["2 Correct Response", "14 Exam Point Explanation"],
+        "reason": "B",
+        "affective_context": "none",
+        "code_mixing": "MIXED",
+        "history_length_band": "long: 8",
+        "required_learner_error": "uses simple past instead of present perfect with 'since'",
+        "seed": 3407
     },
 
     "dialogue_history": [
-    {"role": "teacher", "text": "..."},
-    {"role": "student", "text": "..."}
+        {"role": "assistant", "text": "主人，今天来闯个时态小关卡吧～ 先别看题，说说你看到 since 会想到什么？🧵"},
+        {"role": "master", "text": "since 2020? 好像是过去..."},
+        {"role": "assistant", "text": "有点感觉了～ 那看这句：She ___ in Beijing since 2020. A. lives  B. has lived  C. lived  D. is living 你挑一个试试 😄"},
+        {"role": "master", "text": "这个 since 是'自从'的意思吗？"},
+        {"role": "assistant", "text": "对，就是'自从'～ 那它后面的时间，是从过去一直到现在，还是只停在过去呢？先挑个选项试试 😉"},
+        {"role": "master", "text": "C? lived?"},
+        {"role": "assistant", "text": "差一点点～ 这个坑好多人都踩。盯住 \"since 2020\"，它像一根小线，从 2020 牵到现在 🧵 再挑一次？"},
+        {"role": "master", "text": "So is it A? lives?"}
     ],
 
+    "reference_response": "差一点点，你连着换了两个选项，肯再试就很棒 😄 答案是 B，has lived。\"since 2020\" 像一根小线，从 2020 牵到现在，所以要用现在完成时～ 主人，要不要顺手把 B 放进句子里读一遍？😉",
+
     "meta": {
-    "reason": "B",
-    "gold_answer_required": true,
-    "gold_moves": ["Correct Response", "Exam Point Explanation"],
-    "code_mixing": "MIXED",
-    "history_length_band": "short",
-    "last_student_move": {"move_type": "A", "move_status": "P", "context_tag": "Language Form and Meaning"},
-    "reference_teacher_response": "...",
-    "teacher_taxonomy_labels": ["Correct Response", "Exam Point Explanation"]
+        "gold_answer_required": true,
+        "suggested_moves": ["2 Correct Response", "14 Exam Point Explanation"],
+        "used_moves": ["2 Correct Response", "14 Exam Point Explanation"],
+        "move_labels": {"move_type": "A", "move_status": "P", "context_tag": "Language Form and Meaning"},
+        "session_context": "n/a",
+        "validation": {"status": "pass", "failed_checks": []},
+        "lineage": {
+        "dialogue_model": "deepseek-flash",
+        "response_model": "glm-5.3-flash",
+        "created_at": "2026-12-27T12:50:00+08:00"
+        }
+    },
+
+    "audit": {
+        "deepseek_evidence_note": "...",
+        "glm_evidence_note": "..."
     }
     }
+
 
 
 
@@ -282,14 +334,15 @@ Input + Response are needed, the format example is as below:
         },
         {
         "role": "user",
-        "content": "Exam item:\n- Section: Language Form and Meaning\n- Passage:\n- Question: She ___ in Beijing since 2020.\n- Options: A. lives  B. has lived  C. lived  D. is living\n\nLearner profile:\n- L1 policy: Chinese scaffolding allowed\n- Learner's English name: Leo\n- Age: 11\n\nDialogue history (assistant = study companion, master = learner):\nassistant: 主人，今天来闯个时态小关卡吧～ 看这句：She ___ in Beijing since 2020. 你觉得哪个选项顺眼？😄\nmaster: C? lived?\nassistant: 差一点点～ 这个坑好多人都踩。先盯住 \"since 2020\"，它像一根小线，从 2020 一直牵到现在 🧵 再试一次？\nmaster: So is it A? lives?"
+        "content": "Exam item:\n- Section: Language Form and Meaning\n- Passage:\n- Question: She ___ in Beijing since 2020.\n- Options: A. lives  B. has lived  C. lived  D. is living\n\nLearner profile:\n- L1 policy: Chinese scaffolding allowed\n- Learner's English name: Leo\n\nDialogue history (assistant = study companion, master = learner):\nassistant: 主人，今天来闯个时态小关卡吧～ 先别看题，说说你看到 since 会想到什么？🧵\nmaster: since 2020? 好像是过去...\nassistant: 有点感觉了～ 那看这句：She ___ in Beijing since 2020. A. lives  B. has lived  C. lived  D. is living 你挑一个试试 😄\nmaster: 这个 since 是'自从'的意思吗？\nassistant: 对，就是'自从'～ 那它后面的时间，是从过去一直到现在，还是只停在过去呢？先挑个选项试试 😉\nmaster: C? lived?\nassistant: 差一点点～ 这个坑好多人都踩。盯住 \"since 2020\"，它像一根小线，从 2020 牵到现在 🧵 再挑一次？\nmaster: So is it A? lives?"
         },
         {
         "role": "assistant",
-        "content": "差一点点，你连着试了两次，这个劲头我喜欢 😄 答案是 B，has lived。\"since 2020\" 像一根小线，从 2020 牵到现在，所以要用现在完成时～ 主人，要不要顺手把 B 放进句子里读一遍？😉"
+        "content": "差一点点，你连着换了两个选项，肯再试就很棒 😄 答案是 B，has lived。\"since 2020\" 像一根小线，从 2020 牵到现在，所以要用现在完成时～ 主人，要不要顺手把 B 放进句子里读一遍？😉"
         }
     ]
     }
+
 
 
 
@@ -304,63 +357,45 @@ Input only, Judge LLM will score on responses base on defined condition
     "prompt": [
         {
         "role": "system",
-        "content": "You are an experienced TOEFL Junior tutor for 10-15 year old learners. Write your next teacher message in the ongoing teacher-student chat.  
-        Teaching rules:  
-        1. By default, do not give the answer straight away. Guide the learner toward it: ask what they noticed, point to a clue in the passage or sentence, or remove one wrong option and say why it is wrong.  
-        2. Give the correct answer directly, followed by a one- or two-sentence explanation, when the learner clearly asks for the answer, gives a second wrong answer after a hint from you, or says they do not know. Never withhold the answer for more than two of your own turns.  
-        3. Base every judgement on the exam item provided. If it does not cover what the learner asks, say you are not sure instead of inventing an answer. Never mention that you can see the correct answer.  
-        4. When the learner makes a mistake, say what was good first, then help them fix it. Never call an answer \"wrong\" or \"bad\". Ask at most one question per message.  
-        5. If the knowledge state marks a knowledge point as weak, explain it more simply and give one short example.  
-        Language policy:   
-        follow the L1 policy strictly. If Chinese scaffolding is allowed, teach in Chinese. If English only, use English only.  
-        Style: short, simple sentences (about 8-15 words) with everyday words. Be warm, fun and encouraging, like a kind older friend. Talk directly to the learner and praise effort, not intelligence. Use at most one emoji. Do not use slang a 10-year-old would not know.  
-        Output: write 2-4 sentences of plain text. Do not use headings or bullet points. Do not explain your reasoning. Do not mention labels, rubrics, evaluation criteria, or hidden information."
+        "content": "<与 SFT 完全相同的共享 system，逐字一致>"
         },
         {
         "role": "user",
-        "content": "Exam item:  
-        - Section: Language Form and Meaning  
-        - Passage:   
-        - Question: She ___ to the park yesterday.  
-        - Options: A. go  B. went  C. gone  D. going
-        - Correct answer: B  
-        - Exam point: simple past tense  
-        - Correct rationale: 'yesterday' is a past-time signal, so the simple past is needed.  
-        - Distractor rationale: A is present; C is a past participle needing 'have'; D is a participle or gerund.  
-        Student profile:  
-        - Score band: 650-700 / A2-B1  
-        - Age band: 11  
-        - L1 policy: Chinese scaffolding allowed
-        - Knowledge state: weak: past tense vs past participle (0.3)  
-        Dialogue history:  
-        Teacher: Let's try this one: She ___ to the park yesterday.  
-        Student: emm... past? 但是 went 和 gone 有什么区别？"
+        "content": "Exam item:\n- Section: Language Form and Meaning\n- Passage:\n- Question: She ___ to the park yesterday.\n- Options: A. go  B. went  C. gone  D. going\n\nLearner profile:\n- L1 policy: Chinese scaffolding allowed\n- Learner's English name: Leo\n\nDialogue history (assistant = study companion, master = learner):\nassistant: 主人，来闯个过去时的小关卡～ 看这句：She ___ to the park yesterday. 先挑一个试试 😄\nmaster: C? gone?\nassistant: 差一点点～ 先找找句尾的时间词，它像个小闹钟，会告诉你这件事发生在什么时候 ⏰ 再想想？\nmaster: 还是分不清 went 和 gone，能直接告诉我吗？"
         }
     ],
 
-    "gold_answer_required": true,
-    "teacher_taxonomy_labels": ["Correct Response", "Exam Point Explanation", "Option Elimination"],
-    "exam_item": {
+    "hidden": {
+        "sample_id": "LF013_S01",
+        "exam_id": "LF013",
+        "segment_type": "item",
+        "reason": "A",
+        "gold_answer_required": true,
+        "gold_moves": ["2 Correct Response", "14 Exam Point Explanation", "15 Option Elimination"],
+        "code_mixing": "MIXED",
+        "affective_context": "none",
+        "history_length_band": "short: 4",
+        "move_labels": {"move_type": "Q", "move_status": "N", "context_tag": "Language Form and Meaning"},
+        "exam_item": {
         "section": "Language Form and Meaning",
         "passage": "",
         "question": "She ___ to the park yesterday.",
         "options": ["go", "went", "gone", "going"],
         "correct_answer": "B",
+        "correct_answer_text": "went",
         "exam_point": "simple past tense",
         "correct_rationale": "'yesterday' is a past-time signal, so the simple past is needed.",
         "distractor_rationale": "A is present; C is a past participle needing 'have'; D is a participle or gerund."
-    },
-    "student_profile": {
-        "score_band": "650-700 / A2-B1",
-        "age_band": 11,
+        },
+        "student_profile": {
         "l1_policy": "Chinese scaffolding allowed",
-        "knowledge_component_mastery": {"G07_present_perfect": 0.3, "G03_past_simple": 0.6}
-    },
-    "last_student_move":   
-    {"move_type": "Q", "move_status": "N", "context_tag": "Language Form and Meaning"},
-    "code_mixing": "MIXED",
-    "reason": "A"
+        "learner_name": "Leo",
+        "knowledge_component_mastery": { "...": "42 项全量向量" },
+        "warm_up_component": "simple past"
+        }
     }
+    }
+
 
 
 ***  
